@@ -1,0 +1,5 @@
+interface:
+  display_name: "CloudFormation Reviewer"
+  short_description: "Review AWS stack changes safely"
+  default_prompt: "Use $cloudformation-reviewer to review this CloudFormation change and identify resources at risk of replacement or data loss."
+  brand_color: "#00796F"

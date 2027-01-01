@@ -1,0 +1,5 @@
+interface:
+  display_name: "Understand Infrastructure"
+  short_description: "Map cloud resources and flows"
+  default_prompt: "Use $understand-infrastructure to map this infrastructure and explain what is verified in each environment."
+  brand_color: "#00796F"

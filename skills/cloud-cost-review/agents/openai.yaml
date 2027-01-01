@@ -1,0 +1,5 @@
+interface:
+  display_name: "Cloud Cost Review"
+  short_description: "Explain spending and savings"
+  default_prompt: "Use $cloud-cost-review to identify the largest cloud cost drivers and quantify savings where evidence permits."
+  brand_color: "#00796F"

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Code to Business"
+  short_description: "Explain rules in plain English"
+  default_prompt: "Use $code-to-business to explain this feature to a business stakeholder using concrete examples."
+  brand_color: "#00796F"

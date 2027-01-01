@@ -1,0 +1,5 @@
+interface:
+  display_name: "Generate Documentation"
+  short_description: "Write evidence-based docs"
+  default_prompt: "Use $generate-documentation to write a getting-started guide from the repository and verify its examples."
+  brand_color: "#00796F"

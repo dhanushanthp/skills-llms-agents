@@ -1,0 +1,5 @@
+interface:
+  display_name: "Incident Investigator"
+  short_description: "Reconstruct incident timelines"
+  default_prompt: "Use $incident-investigator to reconstruct this incident, estimate impact and identify the next safe check."
+  brand_color: "#00796F"

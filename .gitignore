@@ -1,0 +1,18 @@
+# Local Codex state
+.codex/
+.system/
+.env
+.env.*
+
+# Python build and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.coverage
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

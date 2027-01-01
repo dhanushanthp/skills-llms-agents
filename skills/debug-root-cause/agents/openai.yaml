@@ -1,0 +1,5 @@
+interface:
+  display_name: "Debug Root Cause"
+  short_description: "Trace failures to their cause"
+  default_prompt: "Use $debug-root-cause to trace this failure and show the strongest evidence for its cause."
+  brand_color: "#00796F"

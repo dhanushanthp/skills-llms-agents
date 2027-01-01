@@ -1,0 +1,5 @@
+interface:
+  display_name: "CI/CD Review"
+  short_description: "Review build and release gates"
+  default_prompt: "Use $cicd-review to trace this pipeline from trigger to deployment and review its release gates."
+  brand_color: "#00796F"

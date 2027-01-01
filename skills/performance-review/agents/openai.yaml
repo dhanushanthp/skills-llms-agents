@@ -1,0 +1,5 @@
+interface:
+  display_name: "Performance Review"
+  short_description: "Locate and measure bottlenecks"
+  default_prompt: "Use $performance-review to review this workload for bottlenecks and suggest a repeatable benchmark."
+  brand_color: "#00796F"

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Deployment Risk"
+  short_description: "Assess rollout and recovery"
+  default_prompt: "Use $deployment-risk to review this release for rollout risks, stop conditions and recovery options."
+  brand_color: "#00796F"

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Requirement Analyzer"
+  short_description: "Turn needs into testable rules"
+  default_prompt: "Use $requirement-analyzer to turn this request into clear requirements and acceptance examples."
+  brand_color: "#00796F"

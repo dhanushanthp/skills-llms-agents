@@ -1,0 +1,4 @@
+interface:
+  display_name: "Decision Workflow Audit"
+  short_description: "Trace and validate decision logic end to end"
+  default_prompt: "Use $audit-decision-workflows to audit this decision workflow and explain any mismatch."

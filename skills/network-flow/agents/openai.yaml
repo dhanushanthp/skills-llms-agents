@@ -1,0 +1,5 @@
+interface:
+  display_name: "Network Flow"
+  short_description: "Trace traffic and return paths"
+  default_prompt: "Use $network-flow to trace a request and its return path between the selected endpoints."
+  brand_color: "#00796F"

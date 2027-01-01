@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Review"
+  short_description: "Explain a PR, flag risks and estimate deployment readiness"
+  default_prompt: "Use $review-pr to ask for the base and feature branches, then explain the change, draw the flow and assess deployment readiness."

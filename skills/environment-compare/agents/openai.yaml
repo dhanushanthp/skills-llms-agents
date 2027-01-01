@@ -1,0 +1,5 @@
+interface:
+  display_name: "Environment Compare"
+  short_description: "Explain configuration drift"
+  default_prompt: "Use $environment-compare to compare these environments and explain which differences affect behavior."
+  brand_color: "#00796F"

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Runbook Generator"
+  short_description: "Write operational procedures"
+  default_prompt: "Use $runbook-generator to write a runbook for this alert with verification and escalation steps."
+  brand_color: "#00796F"

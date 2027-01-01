@@ -1,0 +1,5 @@
+interface:
+  display_name: "Release Validator"
+  short_description: "Verify a deployed release"
+  default_prompt: "Use $release-validator to check the deployed release against the baseline and report what remains unverified."
+  brand_color: "#00796F"

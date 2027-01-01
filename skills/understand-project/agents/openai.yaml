@@ -1,0 +1,5 @@
+interface:
+  display_name: "Understand Project"
+  short_description: "Map a codebase and its flows"
+  default_prompt: "Use $understand-project to explain this project and trace its main user journey."
+  brand_color: "#00796F"

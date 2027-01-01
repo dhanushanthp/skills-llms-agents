@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refactor for Clarity"
+  short_description: "Make code easier to read and check that behavior stays the same"
+  default_prompt: "Use $refactor-for-clarity to simplify this script, add brief comments where helpful, and verify that the algorithm and behavior stay the same."

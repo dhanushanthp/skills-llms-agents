@@ -1,0 +1,5 @@
+interface:
+  display_name: "Solution Architect"
+  short_description: "Compare designs and trade-offs"
+  default_prompt: "Use $solution-architect to propose a design for this requirement and compare viable alternatives."
+  brand_color: "#00796F"

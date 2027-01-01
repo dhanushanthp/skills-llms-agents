@@ -1,0 +1,5 @@
+interface:
+  display_name: "Create PR"
+  short_description: "Draft a clear pull request"
+  default_prompt: "Use $create-pr to prepare a pull request draft from my feature branch and show the test evidence."
+  brand_color: "#00796F"

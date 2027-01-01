@@ -1,0 +1,5 @@
+interface:
+  display_name: "Log Analyzer"
+  short_description: "Find patterns across logs"
+  default_prompt: "Use $log-analyzer to group these logs by failure pattern and reconstruct a representative request."
+  brand_color: "#00796F"
