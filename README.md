@@ -4,7 +4,15 @@
 
 This collection has **31 skills**. One hub helps you search, seven group skills help you choose, and 23 individual skills handle specific jobs.
 
-[Install in Codex](#install-in-codex) · [Use in ChatGPT](#use-in-chatgpt) · [Browse all skills](#browse-all-skills) · [Update](#update) · [Troubleshooting](#troubleshooting)
+## Table of contents
+
+1. [Try it in a chat](#try-it-in-a-chat)
+2. [Find a skill quickly](#find-a-skill-quickly)
+3. [Install in Codex](#install-in-codex)
+4. [Use in ChatGPT](#use-in-chatgpt)
+5. [Browse all skills](#browse-all-skills)
+6. [Update](#update)
+7. [Troubleshooting](#troubleshooting)
 
 ## Try it in a chat
 
