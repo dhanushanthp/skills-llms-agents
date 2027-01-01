@@ -1,8 +1,16 @@
-# Codex Skills
+# Skills for Codex, Claude and Antigravity
 
 **Start with `$hub`.** Describe what you need in plain English. The hub can help you find a skill or use the right skills together. You can still call any individual skill directly.
 
 This collection has **31 skills**. One hub helps you search, seven group skills help you choose, and 23 individual skills handle specific jobs.
+
+The skills were written for Codex, so the Codex guide comes first. The same `SKILL.md` folders can also be installed in [Claude](#install-in-claude) and [Google Antigravity](#install-in-antigravity).
+
+| Tool | Personal skills folder | Project skills folder | Call a skill |
+| --- | --- | --- | --- |
+| Codex | `~/.agents/skills/` | `.agents/skills/` | `$review-pr` |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` | `/review-pr` |
+| Antigravity | `~/.gemini/config/skills/` | `.agents/skills/` | `/review-pr` |
 
 ## Table of contents
 
@@ -10,9 +18,11 @@ This collection has **31 skills**. One hub helps you search, seven group skills 
 2. [Find a skill quickly](#find-a-skill-quickly)
 3. [Install in Codex](#install-in-codex)
 4. [Use in ChatGPT](#use-in-chatgpt)
-5. [Browse all skills](#browse-all-skills)
-6. [Update](#update)
-7. [Troubleshooting](#troubleshooting)
+5. [Install in Claude](#install-in-claude)
+6. [Install in Antigravity](#install-in-antigravity)
+7. [Browse all skills](#browse-all-skills)
+8. [Update](#update)
+9. [Troubleshooting](#troubleshooting)
 
 ## Try it in a chat
 
@@ -99,9 +109,145 @@ For just one skill, copy its whole folder, for example `skills/review-pr`. For a
 
 This plugin is private. A GitHub checkout does not grant access to it. If you use a different workspace, use the local instructions above or ask the owner for access. A chat on another device cannot automatically read files on your computer.
 
+## Install in Claude
+
+These steps install 29 of the 31 skills in Claude Code. They leave out `hatch-pet`, which needs Codex's image generation, and `creative`, which only leads to it. The hub still lists Creative in its menu, but that option will not work.
+
+### Ask Claude Code to install the collection
+
+Paste this into Claude Code on the computer where you want the skills. You need read access to the repository.
+
+> Install the skills from https://github.com/dhanushanthp/codex-skills for me. Clone the repository into a temporary folder, then copy each folder inside its `skills` folder into `~/.claude/skills/`, keeping every file inside it. Leave out `creative` and `hatch-pet`, which only work in Codex. Skip folders that already exist. Then tell me which skills you installed and which you skipped.
+
+Then follow [Check that it worked in Claude Code](#check-that-it-worked-in-claude-code).
+
+### Copy the folders into Claude Code yourself
+
+1. Get the repository. If you already have it, open its folder and skip this step.
+
+```sh
+git clone https://github.com/dhanushanthp/codex-skills.git
+cd codex-skills
+```
+
+2. Run **one** of these blocks from the repository folder. Both copy only missing folders.
+
+**Windows PowerShell**
+
+```powershell
+$destination = Join-Path $HOME '.claude/skills'
+New-Item -ItemType Directory -Force -Path $destination | Out-Null
+Get-ChildItem -LiteralPath ./skills -Directory | Where-Object Name -NotIn 'creative', 'hatch-pet' | ForEach-Object {
+    $target = Join-Path $destination $_.Name
+    if (Test-Path -LiteralPath $target) {
+        Write-Output "Skipped $target"
+    } else {
+        Copy-Item -LiteralPath $_.FullName -Destination $target -Recurse
+    }
+}
+```
+
+**macOS or Linux**
+
+```sh
+destination="$HOME/.claude/skills"
+mkdir -p "$destination"
+for source_dir in skills/*; do
+  name="${source_dir##*/}"
+  case "$name" in creative|hatch-pet) continue ;; esac
+  target="$destination/$name"
+  if [ -e "$target" ] || [ -L "$target" ]; then
+    echo "Skipped $target"
+  else
+    cp -R "$source_dir" "$target"
+  fi
+done
+```
+
+For a single project, put the folders in that project's `.claude/skills/` instead.
+
+### Check that it worked in Claude Code
+
+1. Type `/skills` and look for `hub` in the list. If it is missing, run `/reload-skills` or start a new session.
+2. Type `/hub` to see the menu.
+3. Call a skill directly, for example `/review-pr Compare feature/login against main`. You can also describe the task normally and let Claude choose.
+
+The menus and examples in this collection show Codex names such as `$review-pr`. In Claude Code, type `/review-pr`.
+
+### Use a skill in the Claude app
+
+The Claude app takes uploads instead of a folder path. Zip one skill folder, such as `skills/log-analyzer`, and upload it by following [Anthropic's steps](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Code execution must be turned on. Then ask for the skill by name.
+
+## Install in Antigravity
+
+These steps install the same 29 skills in Google Antigravity. They also leave out `hatch-pet` and `creative`, so the hub's Creative option will not work here either.
+
+### Ask Antigravity to install the collection
+
+Paste this into an Antigravity chat on the computer where you want the skills. You need read access to the repository.
+
+> Install the skills from https://github.com/dhanushanthp/codex-skills for me. Clone the repository into a temporary folder, then copy each folder inside its `skills` folder into `~/.gemini/config/skills/`, keeping every file inside it. Leave out `creative` and `hatch-pet`, which only work in Codex. Skip folders that already exist. Then tell me which skills you installed and which you skipped.
+
+Then follow [Check that it worked in Antigravity](#check-that-it-worked-in-antigravity).
+
+### Copy the folders into Antigravity yourself
+
+1. Get the repository. If you already have it, open its folder and skip this step.
+
+```sh
+git clone https://github.com/dhanushanthp/codex-skills.git
+cd codex-skills
+```
+
+2. Run **one** of these blocks from the repository folder. Both copy only missing folders.
+
+**Windows PowerShell**
+
+```powershell
+$destination = Join-Path $HOME '.gemini/config/skills'
+New-Item -ItemType Directory -Force -Path $destination | Out-Null
+Get-ChildItem -LiteralPath ./skills -Directory | Where-Object Name -NotIn 'creative', 'hatch-pet' | ForEach-Object {
+    $target = Join-Path $destination $_.Name
+    if (Test-Path -LiteralPath $target) {
+        Write-Output "Skipped $target"
+    } else {
+        Copy-Item -LiteralPath $_.FullName -Destination $target -Recurse
+    }
+}
+```
+
+**macOS or Linux**
+
+```sh
+destination="$HOME/.gemini/config/skills"
+mkdir -p "$destination"
+for source_dir in skills/*; do
+  name="${source_dir##*/}"
+  case "$name" in creative|hatch-pet) continue ;; esac
+  target="$destination/$name"
+  if [ -e "$target" ] || [ -L "$target" ]; then
+    echo "Skipped $target"
+  else
+    cp -R "$source_dir" "$target"
+  fi
+done
+```
+
+For a single project, put the folders in that project's `.agents/skills/` instead. Codex reads the same project folder, so one copy serves both tools.
+
+### Check that it worked in Antigravity
+
+1. Start a new conversation. In the Antigravity CLI, you can run `/skills reload` instead.
+2. Type `/hub` to see the menu. In the Antigravity IDE, ask “Use the hub skill to show me the menu” and check the Customizations menu in the side panel for active skills.
+3. Call a skill directly, for example `/log-analyzer Find the first error in this log`. You can also describe the task normally and let Antigravity choose.
+
+The menus and examples in this collection show Codex names such as `$log-analyzer`. In Antigravity, type `/log-analyzer`.
+
+Antigravity on mobile and the web does not read skills installed on your computer.
+
 ## Browse all skills
 
-Select a name to read its instructions. The group numbers match the [`$hub`](skills/hub/SKILL.md) menu.
+Select a name to read its instructions. The group numbers match the [`$hub`](skills/hub/SKILL.md) menu. In Claude Code and Antigravity, type `/` instead of `$`.
 
 ### 1. [`$developer`](skills/developer/SKILL.md)
 
@@ -151,7 +297,7 @@ Hatch Pet needs compatible Codex image generation, Python and file tools. Its [A
 
 ## Update
 
-Run `git pull --ff-only` in your clone. Run the copy steps again to add missing skills. They skip folders you already have. To update an existing skill, compare the two folders, back up your edits and replace only the folder you want to update. Keep its `SKILL.md`, `agents` folder and any supporting files together.
+Run `git pull --ff-only` in your clone. Run the copy steps for each tool you use again to add missing skills. They skip folders you already have. To update an existing skill, compare the two folders, back up your edits and replace only the folder you want to update. Keep its `SKILL.md`, `agents` folder and any supporting files together.
 
 The GitHub repository, installed folders and private plugin are separate copies. A Git push does not update the plugin. The owner must publish a new plugin version for cloud changes.
 
@@ -163,6 +309,9 @@ The GitHub repository, installed folders and private plugin are separate copies.
 | The same name appears twice | Check for a local copy, a project copy and a plugin copy. Select the source you want. |
 | The hub finds a skill but cannot use it | Check that the individual skill is installed and enabled. Try calling it directly. |
 | A review cannot see a branch | Open Codex in the right repository or give the chat access to the change. |
+| Claude Code does not show a skill | Check that `~/.claude/skills/<name>/SKILL.md` exists. Run `/reload-skills`, then `/skills`. |
+| Antigravity does not show a skill | Check that `~/.gemini/config/skills/<name>/SKILL.md` exists. Start a new conversation. |
+| `$hub` does nothing in Claude Code or Antigravity | Type `/hub`. The `$` shortcut is for Codex. |
 | ChatGPT cannot find the plugin | Check your workspace and whether the plugin is installed there. |
 
-See [OpenAI's guide to skills](https://learn.chatgpt.com/docs/build-skills) for the supported locations and shortcuts.
+See [OpenAI's guide to skills](https://learn.chatgpt.com/docs/build-skills) for the supported locations and shortcuts in Codex. For the other tools, see [Claude Code's guide](https://code.claude.com/docs/en/skills) and [Antigravity's guide](https://antigravity.google/docs/skills).
