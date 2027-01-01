@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skills Hub"
+  short_description: "Find a skill by keyword or describe a task"
+  default_prompt: "Use $hub to show me the seven groups and help me choose a skill."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Support"
+  short_description: "Investigate incidents, read logs or plan recovery"
+  default_prompt: "Use $support to help me investigate these errors and identify the next safe check."

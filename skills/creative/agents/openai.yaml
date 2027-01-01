@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creative"
+  short_description: "Find the Codex pet creation or repair workflow"
+  default_prompt: "Use $creative to help me plan a custom Codex pet from a reference image."

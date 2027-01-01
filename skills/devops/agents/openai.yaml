@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevOps"
+  short_description: "Check pipelines, rollout plans or a live release"
+  default_prompt: "Use $devops to check whether this release is ready and explain what to verify after rollout."

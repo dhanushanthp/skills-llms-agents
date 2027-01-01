@@ -1,0 +1,4 @@
+interface:
+  display_name: "Documentation"
+  short_description: "Explore a project or explain it to a new audience"
+  default_prompt: "Use $documentation to explain this project to a new developer and draft a quick start."

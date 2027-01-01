@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architect"
+  short_description: "Clarify requirements, design or audit a decision"
+  default_prompt: "Use $architect to check this feature brief for gaps, then suggest a design."

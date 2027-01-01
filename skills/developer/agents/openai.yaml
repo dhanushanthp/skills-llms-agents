@@ -1,0 +1,4 @@
+interface:
+  display_name: "Developer"
+  short_description: "Choose a code review, bug fix or refactor workflow"
+  default_prompt: "Use $developer to help me choose between code review, debugging and performance analysis."
